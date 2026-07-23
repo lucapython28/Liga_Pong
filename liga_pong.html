@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Liga Pong 2026 - Livro Oficial de Regras</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 25mm 20mm;
+            background-color: #FAFAFA;
+            
+            @top-center {
+                content: "LIGA PONG 2026";
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-weight: 800;
+                color: #8B0000;
+                font-size: 9pt;
+                letter-spacing: 3px;
+                border-bottom: 1px solid #E0E0E0;
+                width: 100%;
+                margin-bottom: 10mm;
+            }
+            
+            @bottom-center {
+                content: "Liga Pong • Livro Oficial de Regras • Temporada 2026\\A Página " counter(page);
+                white-space: pre;
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 8pt;
+                color: #777777;
+                text-align: center;
+                border-top: 1px solid #E0E0E0;
+                width: 100%;
+                padding-top: 5mm;
+            }
+        }
+        
+        @page :first {
+            background-color: #FFFFFF;
+            @top-center { content: none; }
+            @bottom-center { content: none; }
+            margin: 0;
+        }
+
+        @page final_page {
+            background-color: #8B0000;
+            @top-center { content: none; }
+            @bottom-center { content: none; }
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1A1A1A;
+            line-height: 1.7;
+            font-size: 11pt;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'League Spartan', 'Bebas Neue', 'Helvetica Neue', sans-serif;
+            color: #8B0000;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 26pt;
+            letter-spacing: 2px;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 18pt;
+            border-left: 6px solid #8B0000;
+            padding-left: 15px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #1A1A1A;
+        }
+
+        h3 {
+            font-size: 14pt;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #8B0000;
+        }
+
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .cover {
+            height: 297mm;
+            display: block;
+            text-align: center;
+            padding-top: 80mm;
+            background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+        }
+
+        .cover-logo {
+            font-size: 42pt;
+            font-weight: 900;
+            color: #8B0000;
+            letter-spacing: 8px;
+            border: 4px solid #8B0000;
+            padding: 20px 40px;
+            display: inline-block;
+            margin-bottom: 50px;
+            background-color: #FFFFFF;
+        }
+
+        .cover-title {
+            font-size: 36pt;
+            font-weight: 900;
+            color: #1A1A1A;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .cover-subtitle {
+            font-size: 16pt;
+            color: #555555;
+            letter-spacing: 5px;
+            margin-top: 15px;
+            text-transform: uppercase;
+        }
+
+        .chapter {
+            page-break-before: always;
+            padding-top: 20px;
+        }
+
+        .toc-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 40px;
+        }
+
+        .toc-list li {
+            font-size: 12pt;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 1px dotted #CCCCCC;
+            padding-bottom: 5px;
+            color: #333333;
+        }
+
+        .callout {
+            background-color: #FFFFFF;
+            border-left: 6px solid #8B0000;
+            padding: 20px;
+            margin: 30px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-weight: bold;
+            font-size: 12pt;
+            color: #8B0000;
+        }
+
+        .table-container {
+            margin: 30px 0;
+        }
+
+        table.pro-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #FFFFFF;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        table.pro-table th {
+            background-color: #8B0000;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            font-size: 10pt;
+            padding: 12px;
+            text-align: left;
+            letter-spacing: 1px;
+        }
+
+        table.pro-table td {
+            padding: 12px;
+            border-bottom: 1px solid #EEEEEE;
+            font-size: 11pt;
+        }
+
+        table.pro-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Flowchart Table Styles */
+        .flow-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .flow-node {
+            background-color: #FFFFFF;
+            border: 2px solid #8B0000;
+            padding: 15px;
+            border-radius: 5px;
+            display: inline-block;
+            font-weight: bold;
+            color: #1A1A1A;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+            min-width: 150px;
+            margin: 10px auto;
+        }
+
+        .flow-node.champ {
+            background-color: #8B0000;
+            color: #FFFFFF;
+            font-size: 14pt;
+        }
+
+        .flow-node.relegate {
+            border-color: #333333;
+            color: #333333;
+        }
+
+        .flow-line {
+            width: 2px;
+            height: 30px;
+            background-color: #8B0000;
+            margin: 0 auto;
+        }
+
+        .flow-h-line {
+            height: 2px;
+            background-color: #8B0000;
+            width: 100%;
+        }
+
+        .icon {
+            font-size: 1.2em;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .final-page-container {
+            page: final_page;
+            height: 297mm;
+            display: block;
+            text-align: center;
+            padding-top: 100mm;
+            color: #FFFFFF;
+        }
+
+        .final-logo {
+            font-size: 32pt;
+            font-weight: 900;
+            letter-spacing: 5px;
+            border: 3px solid #FFFFFF;
+            padding: 15px 30px;
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        .final-text {
+            font-size: 16pt;
+            font-style: italic;
+            margin-top: 50px;
+            padding: 0 40px;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CAPA -->
+    <div class="cover">
+        <div class="cover-logo">LIGA PONG</div>
+        <h1 class="cover-title">LIVRO OFICIAL<br>DE REGRAS</h1>
+        <div class="cover-subtitle">Temporada 2026</div>
+    </div>
+
+    <!-- ÍNDICE -->
+    <div class="chapter">
+        <h1>Índice</h1>
+        <ul class="toc-list">
+            <li>Capítulo I — Disposições Gerais</li>
+            <li>Capítulo II — Primeira Divisão</li>
+            <li>Capítulo III — Segunda Divisão</li>
+            <li>Capítulo IV — Sistema de Acesso e Rebaixamento</li>
+            <li>Capítulo V — Regras do Jogo</li>
+            <li>Capítulo VI — Transferências</li>
+            <li>Capítulo VII — Organização da Liga</li>
+            <li>Capítulo VIII — Disposições Finais</li>
+            <li>Artigo 9 — W.O. (Disposições Suplementares)</li>
+        </ul>
+    </div>
+
+    <!-- CAPÍTULO I -->
+    <div class="chapter">
+        <h1><span class="icon">⚖️</span> CAPÍTULO I</h1>
+        <h2>Disposições Gerais</h2>
+        <h3>Artigo 1 — Estrutura da Competição</h3>
+        <p>A Liga Pong será composta por duas divisões principais que nortearão toda a temporada desportiva:</p>
+        <ul>
+            <li><strong>Primeira Divisão</strong></li>
+            <li><strong>Segunda Divisão</strong></li>
+        </ul>
+        <p>Cada divisão possuirá classificação própria e independente. A estrutura visa garantir a competitividade, a equidade e o progresso das equipes participantes.</p>
+        <p>A organização central será integralmente responsável por administrar ambas as competições, garantindo o cumprimento irrestrito deste livro de regras.</p>
+    </div>
+
+    <!-- CAPÍTULO II -->
+    <div class="chapter">
+        <h1><span class="icon">🏆</span> CAPÍTULO II</h1>
+        <h2>Primeira Divisão</h2>
+        <p>A Primeira Divisão representa a elite da Liga Pong e será composta por exatas 6 (seis) equipes.</p>
+        
+        <h3>Distribuição e Fase de Grupos</h3>
+        <p>As equipes serão distribuídas rigorosamente por sorteio em dois grupos distintos:</p>
+        <ul>
+            <li><strong>Grupo A</strong> (Três equipes)</li>
+            <li><strong>Grupo B</strong> (Três equipes)</li>
+        </ul>
+        <p>Todas as equipes disputarão partidas em sistema de ida e volta contra os adversários do seu próprio grupo. Dessa forma, cada equipe realizará um total de 4 (quatro) partidas na fase de grupos.</p>
+
+        <div class="page-break"></div>
+        
+        <h3>Sistema de Pontuação</h3>
+        <div class="table-container">
+            <table class="pro-table">
+                <thead>
+                    <tr>
+                        <th>Resultado</th>
+                        <th>Pontuação Obtida</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Vitória</strong></td>
+                        <td>3 (três) pontos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Empate</strong></td>
+                        <td>1 (um) ponto</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Derrota</strong></td>
+                        <td>0 (zero) ponto</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Critérios de Desempate</h3>
+        <p>Em caso de igualdade na pontuação final da fase de grupos, o desempate será definido observando os seguintes critérios, em ordem de prioridade:</p>
+        <ol>
+            <li>Número total de pontos obtidos;</li>
+            <li>Maior número de vitórias;</li>
+            <li>Confronto direto (considerando as partidas entre as equipes empatadas);</li>
+            <li>Saldo de pontos (total de pontos marcados subtraído dos pontos sofridos);</li>
+            <li>Total de pontos marcados a favor;</li>
+            <li>Menor número de derrotas;</li>
+            <li>Sorteio oficial realizado pela organização da Liga.</li>
+        </ol>
+    </div>
+
+    <!-- FLUXOGRAMA PRIMEIRA DIVISÃO -->
+    <div class="chapter">
+        <h2>Formato — Primeira Divisão</h2>
+        
+        <table class="flow-table">
+            <tr>
+                <td colspan="4"><div class="flow-node">6 EQUIPES</div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-line"></div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-node">Sorteio dos Grupos</div></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="border-right: 2px solid #8B0000; border-top: 2px solid #8B0000; width: 50%;"></td>
+                <td colspan="2" style="border-top: 2px solid #8B0000; width: 50%;"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><div class="flow-line"></div><div class="flow-node">GRUPO A</div></td>
+                <td colspan="2"><div class="flow-line"></div><div class="flow-node">GRUPO B</div></td>
+            </tr>
+            <tr>
+                <td colspan="2"><p style="text-align: center; font-size: 10pt; color: #555;">(Ida e Volta)</p></td>
+                <td colspan="2"><p style="text-align: center; font-size: 10pt; color: #555;">(Ida e Volta)</p></td>
+            </tr>
+            <tr>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">1º Lugar</div></td>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">2º Lugar</div></td>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">1º Lugar</div></td>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">2º Lugar</div></td>
+            </tr>
+            <tr>
+                <td colspan="4" style="padding-top: 20px;"><div class="flow-node">SEMIFINAIS</div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-line"></div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-node">FINAL</div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-line"></div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-node champ">🏆 CAMPEÃO</div></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- CAPÍTULO III -->
+    <div class="chapter">
+        <h1><span class="icon">📈</span> CAPÍTULO III</h1>
+        <h2>Segunda Divisão</h2>
+        <h3>Artigo 3 — Estrutura da Segunda Divisão</h3>
+        
+        <p><strong>3.1</strong> A Segunda Divisão será composta por 6 (seis) equipes, pertencentes exclusivamente a esta divisão durante a temporada vigente.</p>
+        
+        <p><strong>3.2</strong> As equipes serão distribuídas, mediante sorteio, em dois grupos de competição:</p>
+        <ul>
+            <li><strong>Grupo A</strong> (Três equipes)</li>
+            <li><strong>Grupo B</strong> (Três equipes)</li>
+        </ul>
+
+        <p><strong>3.3</strong> Na fase de grupos, todas as equipes enfrentarão as demais integrantes do seu respectivo grupo em partidas de ida e volta.</p>
+        
+        <p><strong>3.4</strong> A pontuação seguirá estritamente o mesmo sistema adotado na Primeira Divisão:</p>
+        <ul>
+            <li>Vitória: 3 (três) pontos;</li>
+            <li>Empate: 1 (um) ponto;</li>
+            <li>Derrota: 0 (zero) ponto.</li>
+        </ul>
+
+        <div class="page-break"></div>
+
+        <h3>Artigo 3.5 — Critérios de Desempate</h3>
+        <p>Os critérios de desempate serão aplicados na seguinte ordem:</p>
+        <ol>
+            <li>Número de pontos;</li>
+            <li>Número de vitórias;</li>
+            <li>Confronto direto;</li>
+            <li>Saldo de pontos (pontos marcados menos pontos sofridos);</li>
+            <li>Total de pontos marcados;</li>
+            <li>Menor número de derrotas;</li>
+            <li>Sorteio realizado pela organização da Liga.</li>
+        </ol>
+
+        <h3>Artigo 3.6 a 3.9 — Fases Finais</h3>
+        <p><strong>3.6</strong> Os dois primeiros colocados de cada grupo (A e B) avançarão automaticamente para a fase semifinal.</p>
+        <p><strong>3.7</strong> As semifinais serão disputadas em formato de cruzamento olímpico da seguinte forma:</p>
+        <ul>
+            <li>1º colocado do Grupo A × 2º colocado do Grupo B;</li>
+            <li>1º colocado do Grupo B × 2º colocado do Grupo A.</li>
+        </ul>
+        <p><strong>3.8</strong> Os vencedores de cada semifinal disputarão a Grande Final da Segunda Divisão.</p>
+        <p><strong>3.9</strong> O vencedor da Final será condecorado e declarado Campeão da Segunda Divisão.</p>
+    </div>
+
+    <!-- FLUXOGRAMA SEGUNDA DIVISÃO -->
+    <div class="chapter">
+        <h2>Formato — Segunda Divisão</h2>
+        
+        <table class="flow-table">
+            <tr>
+                <td colspan="4"><div class="flow-node">6 EQUIPES</div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-line"></div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-node">Sorteio dos Grupos</div></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="border-right: 2px solid #8B0000; border-top: 2px solid #8B0000; width: 50%;"></td>
+                <td colspan="2" style="border-top: 2px solid #8B0000; width: 50%;"></td>
+            </tr>
+            <tr>
+                <td colspan="2"><div class="flow-line"></div><div class="flow-node">GRUPO A</div></td>
+                <td colspan="2"><div class="flow-line"></div><div class="flow-node">GRUPO B</div></td>
+            </tr>
+            <tr>
+                <td colspan="2"><p style="text-align: center; font-size: 10pt; color: #555;">(Ida e Volta)</p></td>
+                <td colspan="2"><p style="text-align: center; font-size: 10pt; color: #555;">(Ida e Volta)</p></td>
+            </tr>
+            <tr>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">1º Lugar</div></td>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">2º Lugar</div></td>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">1º Lugar</div></td>
+                <td style="width: 25%;"><div class="flow-line"></div><div class="flow-node" style="min-width: 80px;">2º Lugar</div></td>
+            </tr>
+            <tr>
+                <td colspan="4" style="padding-top: 20px;"><div class="flow-node">SEMIFINAIS</div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-line"></div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-node">FINAL</div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-line"></div></td>
+            </tr>
+            <tr>
+                <td colspan="4"><div class="flow-node champ">🏆 CAMPEÃO</div></td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- CAPÍTULO IV -->
+    <div class="chapter">
+        <h1><span class="icon">🔄</span> CAPÍTULO IV</h1>
+        <h2>Sistema de Acesso e Rebaixamento</h2>
+        <h3>Artigo 4 — Mecânica e Execução</h3>
+        
+        <p><strong>4.1</strong> Ao término de cada temporada regular, ocorrerá obrigatoriamente o processo de acesso e rebaixamento entre as divisões, garantindo a renovação e competitividade da Liga.</p>
+        
+        <div class="callout">
+            <span class="icon">⬆️</span> <strong>Acesso à Primeira Divisão (Promoção)</strong><br>
+            <strong>4.2</strong> Serão promovidas diretamente para a Primeira Divisão as equipes que encerrarem o torneio classificadas em:
+            <ul>
+                <li>🥇 1º lugar da Segunda Divisão (Campeão);</li>
+                <li>🥈 2º lugar da Segunda Divisão (Vice-campeão).</li>
+            </ul>
+        </div>
+
+        <div class="callout" style="border-left-color: #333333; color: #333333;">
+            <span class="icon">⬇️</span> <strong>Rebaixamento à Segunda Divisão</strong><br>
+            <strong>4.3</strong> Serão rebaixadas diretamente para a Segunda Divisão as equipes classificadas em:
+            <ul>
+                <li>5º lugar geral da Primeira Divisão;</li>
+                <li>6º lugar geral da Primeira Divisão.</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <h3>Artigos 4.4 a 4.7 — Definição do Rebaixamento</h3>
+        <p><strong>4.4</strong> Para definir as equipes que ocuparão as posições de rebaixamento, os terceiros colocados de cada grupo (3º do Grupo A × 3º do Grupo B) da Primeira Divisão disputarão uma partida única e decisiva de classificação.</p>
+        <p><strong>4.5</strong> O vencedor desta referida partida encerrará a temporada na 5ª colocação geral.</p>
+        <p><strong>4.6</strong> O perdedor deste confronto encerrará a temporada na 6ª colocação geral.</p>
+        <p><strong>4.7</strong> Independentemente do resultado desta partida, ambas as equipes (5º e 6º lugares) serão <strong>automaticamente rebaixadas</strong> para a Segunda Divisão da temporada seguinte, sem possibilidade de recurso.</p>
+
+        <table class="flow-table" style="margin-top: 50px;">
+            <tr>
+                <td colspan="2"><div class="flow-node">3º Colocado (Grupo A)</div></td>
+                <td style="font-weight: 900; font-size: 16pt;"> × </td>
+                <td colspan="2"><div class="flow-node">3º Colocado (Grupo B)</div></td>
+            </tr>
+            <tr>
+                <td colspan="5"><div class="flow-line" style="height: 40px;"></div></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: right; padding-right: 20px;"><div class="flow-node relegate">Vencedor<br>⬇<br>5º Lugar</div></td>
+                <td></td>
+                <td colspan="2" style="text-align: left; padding-left: 20px;"><div class="flow-node relegate">Perdedor<br>⬇<br>6º Lugar</div></td>
+            </tr>
+            <tr>
+                <td colspan="5" style="padding-top: 30px;">
+                    <h3 style="color: #333333; margin-top: 0;">REBAIXADOS PARA A SEGUNDA DIVISÃO</h3>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- CAPÍTULO V -->
+    <div class="chapter">
+        <h1><span class="icon">⚽</span> CAPÍTULO V</h1>
+        <h2>Regras do Jogo</h2>
+        
+        <p>O <strong>Pong</strong> é uma modalidade inovadora, fortemente inspirada nas dinâmicas do tênis de mesa, mas com adaptações próprias que exigem reflexo, agilidade e coordenação.</p>
+        
+        <h3>Dinâmica de Jogo</h3>
+        <p>As partidas oficiais serão rigorosamente disputadas sob as seguintes condições:</p>
+        <ul>
+            <li><strong>Sem rede:</strong> A mesa não possuirá separação física central.</li>
+            <li><strong>Sem raquetes:</strong> O contato com a bola será feito utilizando o corpo (cabeça).</li>
+            <li><strong>Em duplas:</strong> Cada equipe será obrigatoriamente composta por dois jogadores.</li>
+        </ul>
+
+        <h3>O Saque</h3>
+        <p>O saque (serviço) deverá seguir um protocolo estrito: será realizado lançando a bola verticalmente para cima com a mão e, na sequência, cabeceando-a diretamente em direção à mesa. A bola deverá, obrigatoriamente, tocar a superfície da mesa para que a disputa seja formalmente iniciada.</p>
+
+        <h3>Ralis e Limitações</h3>
+        <p>Durante o rali (disputa do ponto), aplicam-se as seguintes restrições táticas:</p>
+        <p>Cada equipe poderá realizar, no <strong>máximo, dois toques</strong> na bola antes de devolvê-la ao adversário.</p>
+        <p>A bola <strong>não poderá quicar duas vezes</strong> no mesmo lado da mesa. Caso isso aconteça, a bola estará morta e o ponto será imediatamente creditado à equipe adversária.</p>
+
+        <div class="page-break"></div>
+
+        <h3>Ataques e Fair Play</h3>
+        <p><strong>Não será permitido realizar ataques excessivamente fortes</strong> (popularmente conhecidos como "cortes").</p>
+        <p>Esta regra específica será aplicada baseando-se estritamente no princípio do <em>fair play</em> e do bom senso entre os participantes. A integridade física e o caráter lúdico-competitivo devem prevalecer.</p>
+        <p>Caso haja dúvida, discordância ou reclamação em relação à força de um ataque, caberá à organização (ou ao árbitro designado) tomar a decisão soberana, não cabendo recurso no momento da partida.</p>
+
+        <div class="callout">
+            <span class="icon">⚠️</span> "O respeito entre os jogadores e o fair play são princípios fundamentais e inegociáveis da Liga Pong."
+        </div>
+
+        <h3>Duração da Partida e Vencedor</h3>
+        <p>A partida será dada como encerrada no exato momento em que uma das seguintes condições for atingida primeiro:</p>
+        <ul>
+            <li>Uma equipe atingir a pontuação de <strong>9 (nove) pontos</strong>;</li>
+            <li>Ou, o limite de <strong>10 (dez) minutos</strong> de tempo de jogo for completado.</li>
+        </ul>
+
+        <p>Caso o cronômetro expire os dez minutos estipulados:</p>
+        <ul>
+            <li>Vence a equipe que possuir a maior pontuação naquele exato momento.</li>
+            <li>Em caso de igualdade no placar ao término do tempo, a partida será oficialmente declarada como <strong>empate</strong>.</li>
+        </ul>
+    </div>
+
+    <!-- CAPÍTULO VI e ARTIGO W.O. -->
+    <div class="chapter">
+        <h1><span class="icon">🔄</span> CAPÍTULO VI</h1>
+        <h2>Transferências de Jogadores</h2>
+        
+        <p>O mercado de transferências é um mecanismo vital para a reestruturação das equipes, contudo, deve seguir cronogramas rígidos para proteger a integridade do campeonato.</p>
+        
+        <ul>
+            <li>As equipes da Liga Pong poderão realizar trocas e negociações de jogadores.</li>
+            <li><strong>Não haverá limite quantitativo</strong> para as transferências; uma equipe pode alterar integralmente sua dupla se assim desejar.</li>
+            <li>As transferências <strong>somente poderão ocorrer ao término da temporada</strong>.</li>
+            <li>Durante o transcorrer de uma temporada regular, os elencos deverão permanecer <strong>estritamente fixos</strong>. Nenhuma alteração, adição ou substituição de jogadores será validada enquanto houverem partidas oficiais a serem disputadas no calendário da temporada.</li>
+        </ul>
+
+        <h2 style="margin-top: 60px;">Artigo 9 — Disposições Suplementares (W.O.)</h2>
+        <p>A pontualidade e o compromisso são pilares do profissionalismo exigido na Liga Pong.</p>
+        <p>Caso uma equipe não compareça, de forma completa e apta, ao horário previamente marcado para a sua partida, será declarado <strong>W.O. (Walkover)</strong> após um tempo de tolerância máximo de 10 (dez) minutos.</p>
+        <p>Esta aplicação é mandatória, salvo decisão diferente tomada pela organização em casos de força maior devidamente comprovados.</p>
+        <p>A equipe presente (que cumpriu com o horário) vencerá a partida por um placar administrativo oficial de <strong>9 a 0</strong>, recebendo integralmente os 3 (três) pontos correspondentes à vitória na tabela de classificação.</p>
+    </div>
+
+    <!-- CAPÍTULO VII -->
+    <div class="chapter">
+        <h1><span class="icon">🏢</span> CAPÍTULO VII</h1>
+        <h2>Organização da Liga</h2>
+        
+        <p>A administração, regulação e operação técnica do campeonato são atribuições exclusivas do Comitê Organizador.</p>
+        <p>Compete soberanamente à organização da Liga Pong:</p>
+        
+        <ul>
+            <li>Realizar de forma transparente e imparcial os sorteios dos grupos de ambas as divisões;</li>
+            <li>Elaborar, publicar e, se necessário, ajustar o calendário oficial de partidas;</li>
+            <li>Registrar as súmulas e os resultados oficiais em meio de comunicação acessível às equipes;</li>
+            <li>Resolver todo e qualquer caso omisso que não esteja previsto textualmente neste Livro de Regras;</li>
+            <li>Interpretar os artigos e parágrafos deste regulamento;</li>
+            <li>Garantir o cumprimento absoluto e rigoroso das regras estipuladas, podendo aplicar advertências se julgar necessário.</li>
+        </ul>
+
+        <p>As decisões proferidas pela organização, após análise dos fatos e fundamentação nestes princípios, serão consideradas <strong>soberanas, irrevogáveis e irrecorríveis</strong>.</p>
+    </div>
+
+    <!-- CAPÍTULO VIII -->
+    <div class="chapter">
+        <h1><span class="icon">⚖️</span> CAPÍTULO VIII</h1>
+        <h2>Disposições Finais</h2>
+        
+        <p>A participação na Liga implica total aceitação deste documento jurídico-desportivo.</p>
+        
+        <p>Todos os participantes, sem exceção, declaram formalmente conhecer, compreender e aceitar este regulamento em sua totalidade ao ingressarem na Liga Pong. O desconhecimento da regra jamais poderá ser alegado como justificativa para o seu descumprimento.</p>
+        
+        <p>Situações extraordinárias, conflitos de interpretação e casos omissos neste regulamento serão analisados e decididos unicamente pela organização.</p>
+        
+        <div class="callout" style="text-align: center; font-size: 14pt; padding: 30px;">
+            "O objetivo primordial da Liga Pong transcende a disputa: é promover uma competição saudável, baseada no respeito, na amizade e no mais elevado espírito esportivo."
+        </div>
+    </div>
+
+    <!-- PÁGINA FINAL (CONTRA-CAPA) -->
+    <div class="final-page-container">
+        <div class="final-logo">LIGA PONG</div>
+        <h2 style="color: #FFFFFF; border: none; font-size: 20pt; margin: 0; text-align: center;">LIVRO OFICIAL DE REGRAS</h2>
+        <p style="font-size: 14pt; letter-spacing: 2px; text-transform: uppercase; margin-top: 10px; color: #E0E0E0;">Temporada 2026</p>
+        <p style="font-size: 10pt; color: #CCCCCC; margin-top: 5px;">Versão 1.0</p>
+        
+        <p class="final-text">
+            "Mais do que competir, construir uma liga baseada em respeito, diversão e espírito esportivo."
+        </p>
+    </div>
+
+</body>
+</html>
